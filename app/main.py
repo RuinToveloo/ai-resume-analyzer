@@ -19,6 +19,7 @@ def analyze(request: AnalyzeRequest):
     })
     return AnalyzeResponse(
         match_score=result["match_score"],
+        keyword_match_accuracy=result["keyword_match_accuracy"],
         matched_keywords=result["matched_keywords"],
         missing_keywords=result["missing_keywords"],
         recommendations=result["recommendations"],

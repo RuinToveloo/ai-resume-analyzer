@@ -19,6 +19,7 @@ MOCK_WORKFLOW_RESULT = {
     "job_description": "...",
     "parsed_resume": {},
     "match_score": 0.75,
+    "keyword_match_accuracy": 66.7,
     "matched_keywords": ["python", "fastapi"],
     "missing_keywords": ["kubernetes"],
     "recommendations": ["Add Kubernetes experience to your resume."],
@@ -38,6 +39,7 @@ def test_analyze(mock_workflow):
     assert response.status_code == 200
     data = response.json()
     assert data["match_score"] == 0.75
+    assert data["keyword_match_accuracy"] == 66.7
     assert "python" in data["matched_keywords"]
     assert "kubernetes" in data["missing_keywords"]
     assert len(data["recommendations"]) > 0

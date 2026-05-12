@@ -26,10 +26,15 @@ Return ONLY valid JSON with this exact schema:
     })
 
     result = invoke(system, user)
+    matched = result["matched_keywords"]
+    missing = result["missing_keywords"]
+    total = len(matched) + len(missing)
+    accuracy = round(len(matched) / total * 100, 1) if total > 0 else 0.0
     return {
         "match_score": result["match_score"],
-        "matched_keywords": result["matched_keywords"],
-        "missing_keywords": result["missing_keywords"],
+        "keyword_match_accuracy": accuracy,
+        "matched_keywords": matched,
+        "missing_keywords": missing,
     }
 
 
